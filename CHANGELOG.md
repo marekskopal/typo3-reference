@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.2.2] — 2026-12-13
+
+### Added
+- TYPO3 v14 extension metadata in `composer.json`: the description now starts with the extension title (`Reference - …`), which TYPO3 v14 shows as the extension title, and `extra.typo3/cms` declares `version` and `Package.providesPackages`, which take over from `ext_emconf.php` (deprecated in TYPO3 v14.2).
+
+### Changed
+- CI aligned with typo3-mcp-server: PHPStan runs against each supported PHP version and both TYPO3 13.4 and 14.3, and a new `composer audit` job fails the build on published security advisories.
+- Development dependencies updated (PHPStan ^2.4, PHPUnit ^12.5, phpstan/phpstan-phpunit ^2.1, phpstan/phpstan-strict-rules ^2.1, shipmonk/phpstan-rules ^4.4, slevomat/coding-standard ^8.32, phpstan/extension-installer ^1.4).
+
+### Security
+- Minimum TYPO3 version raised from 13.4 / 14.3 to 13.4.40 / 14.3.12. Older releases are affected by published TYPO3 security advisories (latest batch 2026-11-17, e.g. CVE-2026-125161).
+
 ## [1.2.1] — 2026-06-13
 
 ### Fixed
@@ -50,7 +62,8 @@ Initial release.
 - Czech and English backend translations.
 - Tooling: PHPStan at `level: max` with bleedingEdge + shipmonk rules; PHPCS using the shared `ruleset.xml` (PSR-12 + Slevomat).
 
-[Unreleased]: https://github.com/marekskopal/typo3-reference/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/marekskopal/typo3-reference/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/marekskopal/typo3-reference/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/marekskopal/typo3-reference/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/marekskopal/typo3-reference/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/marekskopal/typo3-reference/compare/v1.0.0...v1.1.0
