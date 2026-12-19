@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Changed
+- Extension icon: `Resources/Public/Icons/Extension.svg` (the MS logo shared with the other extensions) replaces the old `ext_icon.png`.
+
 ### Fixed
 - The categories of a reference were never loaded: the model's `categories` property had no mapping to the `category` column. `Configuration/Extbase/Persistence/Classes.php` now maps it, so `reference.categories` returns the assigned categories, and the category filter of the list (`listCategories`, the `category` argument) queries `categories.uid` instead of the non-existent `category` property.
 - `findPreviousReference()` and `findNextReference()` built their `sorting` constraint without passing it to `matching()`, so both returned the same arbitrary reference. They now return the neighbour in the backend order (`sorting`).
