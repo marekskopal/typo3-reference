@@ -28,7 +28,7 @@ class ReferenceRepository extends Repository
         $query = $this->createQuery();
         if (count($categoryUids) > 0) {
             $query->matching(
-                $query->in('category.uid', $categoryUids),
+                $query->in('categories.uid', $categoryUids),
             );
         }
 
@@ -92,8 +92,8 @@ class ReferenceRepository extends Repository
     public function findPreviousReference(int $referenceSorting): ?Reference
     {
         $query = $this->createQuery();
-        $query->lessThan('sorting', $referenceSorting);
-        $query->setOrderings(['realization_date' => QueryInterface::ORDER_DESCENDING]);
+        $query->matching($query->lessThan('sorting', $referenceSorting));
+        $query->setOrderings(['sorting' => QueryInterface::ORDER_DESCENDING]);
         $query->setLimit(1);
 
         return $query->execute()->getFirst();
@@ -102,8 +102,8 @@ class ReferenceRepository extends Repository
     public function findNextReference(int $referenceSorting): ?Reference
     {
         $query = $this->createQuery();
-        $query->greaterThan('sorting', $referenceSorting);
-        $query->setOrderings(['realization_date' => QueryInterface::ORDER_DESCENDING]);
+        $query->matching($query->greaterThan('sorting', $referenceSorting));
+        $query->setOrderings(['sorting' => QueryInterface::ORDER_ASCENDING]);
         $query->setLimit(1);
 
         return $query->execute()->getFirst();

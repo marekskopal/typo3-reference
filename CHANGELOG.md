@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+- The categories of a reference were never loaded: the model's `categories` property had no mapping to the `category` column. `Configuration/Extbase/Persistence/Classes.php` now maps it, so `reference.categories` returns the assigned categories, and the category filter of the list (`listCategories`, the `category` argument) queries `categories.uid` instead of the non-existent `category` property.
+- `findPreviousReference()` and `findNextReference()` built their `sorting` constraint without passing it to `matching()`, so both returned the same arbitrary reference. They now return the neighbour in the backend order (`sorting`).
+
 ## [1.2.2] — 2026-12-13
 
 ### Added
